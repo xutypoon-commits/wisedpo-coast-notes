@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><!--WISE_INSTALL--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="./style.css"><title>岸行手记｜海岸一日行</title></head><body class="shore"><header><div class="wrap nav"><strong class="wordmark">岸行 <i>Coast Notes</i></strong><span>沿海公路手记</span></div></header>
+<main class="wrap"><section class="story"><div><span class="kicker">COAST NOTES / 海岸手记</span><h1>沿着海岸，<br>慢行一天。</h1><p>清晨从灯塔出发，经过松林，在潮间带等一场日落。</p><a href="#route">查看一日路线 ↓</a></div><div class="map" aria-label="一日行程示意"><i>COASTAL FIELD GUIDE</i><b>灯塔　—　松林　—　海湾</b><small>09:00 出发　／　17:30 抵达</small></div></section>
+<section id="route" class="entry"><div><span class="kicker">ROUTE NOTES</span><h2>我的海岸路线</h2><p>点开路线工具，收藏这次行程。</p></div><div><button id="save">打开路线工具</button><p id="result" role="status"></p></div></section>
+<section class="entry"><div><span class="kicker">FIELD FILM</span><h2>嵌入影像</h2><p>使用 YouTube 官方示例播放器。首次打开会尝试连接 YouTube。</p></div><div id="film"><button id="video">打开嵌入播放器</button></div></section>
+<details class="evidence"><summary>本次浏览器记录</summary><pre id="signals"></pre><button class="light" id="refresh">刷新记录</button></details><footer>岸行手记 · WiseDPO 客户流程测试网站</footer></main>
+<script src="./reading-stats.js"></script><script>
+const report=()=>{document.querySelector('#signals').textContent=['WiseDPO 横幅脚本　'+(window.WiseDPO?'已运行':'未运行'),'可见 Cookie　'+(document.cookie||'无'),'本地存储键　'+(Object.keys(localStorage).join('、')||'无')].join('\n')};
+document.querySelector('.evidence').ontoggle=report;document.querySelector('#refresh').onclick=report;
+document.querySelector('#video').onclick=()=>{
+ const frame=document.createElement('iframe');frame.title='YouTube 示例播放器';frame.src='https://www.youtube.com/embed/M7lc1UVf-VE';document.querySelector('#film').appendChild(frame);document.querySelector('#video').hidden=true;
+};
+document.querySelector('#save').onclick=()=>{
+ const script=document.createElement('script');script.src='./route-bookmark.js';script.onload=report;
+ document.head.appendChild(script);document.querySelector('#result').textContent='正在打开路线工具…';
+};
+</script></body></html>
